@@ -1,25 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function LikeButton() {
-  const [likes, setLikes] = useState(0);
+function Advice() {
+  const [advice, setAdvice] = useState("Loading...");
+
+  function getAdvice() {
+    fetch("https://api.adviceslip.com/advice")
+      .then((res) => res.json())
+      .then((data) => setAdvice(data.slip.advice));
+  }
+
+  useEffect(() => {
+    getAdvice();
+  }, []);
 
   return (
     <div>
-      <p>Likes: {likes}</p>
-
-      <button onClick={() => setLikes(likes + 1)}>
-        Like 👍
-      </button>
-
-      <button onClick={() => setLikes(0)}>
-        Reset 🔄
-      </button>
-
-      <button onClick={() => setLikes(likes - 1)}>
-        dislike 👍
-      </button>
+      <p>{advice}</p>
+      <button onClick={getAdvice}>नई सलाह</button>
     </div>
   );
 }
 
-export default LikeButton;
+export default Advice;
