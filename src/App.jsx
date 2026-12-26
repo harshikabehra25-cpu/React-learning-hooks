@@ -1,24 +1,26 @@
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 
-function Advice() {
-  const [advice, setAdvice] = useState("Loading...");
+function Stopwatch() {
+  const [seconds, setSeconds] = useState(0);
+  const timerRef = useRef(null);
 
-  function getAdvice() {
-    fetch("https://api.adviceslip.com/advice")
-      .then((res) => res.json())
-      .then((data) => setAdvice(data.slip.advice));
+  function start() {
+    timerRef.current = setInterval(() => {
+      setSeconds((s) => s + 1);
+    }, 1000);
   }
 
-  useEffect(() => {
-    getAdvice();
-  }, []);
+  function stop() {
+    clearInterval(timerRef.current);
+  }
 
   return (
     <div>
-      <p>{advice}</p>
-      <button onClick={getAdvice}>नई सलाह</button>
+      <p>Seconds: {seconds}</p>
+      <button onClick={start}>Start</button>
+      <button onClick={stop}>Stop</button>
     </div>
   );
 }
 
-export default Advice;
+export default Stopwatch;
