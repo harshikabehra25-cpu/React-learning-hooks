@@ -1,33 +1,34 @@
-import { useReducer } from "react";
+import { useState, useMemo } from "react";
 
-function reducer(state, action) {
-  switch (action.type) {
-    case "badhao":
-      return state + 1;
-    case "2badhao":
-      return state + 2;
-    case "ghatao":
-      return state - 1;
-    case "reset":
-      return 0;
-    default:
-      return state;
-  }
-}
+function App() {
+  const [search, setSearch] = useState("");
+  const [count, setCount] = useState(0);
 
-function Counter() {
-  const [count, dispatch] = useReducer(reducer, 0);
+  const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes", "Papaya"];
+
+  const filtered = useMemo(() => {
+    console.log("Filter चला");
+    return fruits.filter((f) =>
+      f.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [search]);
 
   return (
     <div>
-      <p>{count}</p>
-      <button onClick={() => dispatch({ type: "badhao" })}>plus1</button>
-      <button onClick={() => dispatch({ type: "2badhao" })}>plus2</button>
+      <input
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="फल खोजो"
+      />
+      <button onClick={() => setCount(count + 1)}>Clicks: {count}</button>
 
-      <button onClick={() => dispatch({ type: "ghatao" })}>minus1</button>
-      <button onClick={() => dispatch({ type: "reset" })}>Reset</button>
+      <ul>
+        {filtered.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-export default Counter;
+export default App;
