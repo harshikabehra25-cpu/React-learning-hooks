@@ -1,26 +1,47 @@
-import { useState, useRef } from "react";
+import { createContext, useContext, useState } from "react";
 
-function Stopwatch() {
-  const [seconds, setSeconds] = useState(0);
-  const timerRef = useRef(null);
+const ThemeContext = createContext();
 
-  function start() {
-    timerRef.current = setInterval(() => {
-      setSeconds((s) => s + 1);
-    }, 1000);
-  }
-
-  function stop() {
-    clearInterval(timerRef.current);
-  }
+function App() {
+  const [theme, setTheme] = useState("light");
 
   return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      <Page />
+    </ThemeContext.Provider>
+  );
+}
+
+function Page() {
+  return (
     <div>
-      <p>Seconds: {seconds}</p>
-      <button onClick={start}>Start</button>
-      <button onClick={stop}>Stop</button>
+      <Heading />
+      <ToggleButton />
+    </div>
+  );
+}
+function Heading() {
+  const { theme } = useContext(ThemeContext);
+  return <h2>अभी theme है: {theme}</h2>;
+}
+
+function ToggleButton() {
+  const { theme, setTheme } = useContext(ThemeContext);
+
+  return (
+    <div
+      style={{
+        background: theme === "light" ? "white" : "black",
+        color: theme === "light" ? "black" : "white",
+        padding: "20px",
+      }}
+    >
+      <p>अभी theme: {theme}</p>
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+        Theme बदलो
+      </button>
     </div>
   );
 }
 
-export default Stopwatch;
+export default App;
