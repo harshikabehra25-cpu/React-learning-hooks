@@ -1,47 +1,33 @@
-import { createContext, useContext, useState } from "react";
+import { useReducer } from "react";
 
-const ThemeContext = createContext();
-
-function App() {
-  const [theme, setTheme] = useState("light");
-
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
-      <Page />
-    </ThemeContext.Provider>
-  );
+function reducer(state, action) {
+  switch (action.type) {
+    case "badhao":
+      return state + 1;
+    case "2badhao":
+      return state + 2;
+    case "ghatao":
+      return state - 1;
+    case "reset":
+      return 0;
+    default:
+      return state;
+  }
 }
 
-function Page() {
+function Counter() {
+  const [count, dispatch] = useReducer(reducer, 0);
+
   return (
     <div>
-      <Heading />
-      <ToggleButton />
-    </div>
-  );
-}
-function Heading() {
-  const { theme } = useContext(ThemeContext);
-  return <h2>अभी theme है: {theme}</h2>;
-}
+      <p>{count}</p>
+      <button onClick={() => dispatch({ type: "badhao" })}>plus1</button>
+      <button onClick={() => dispatch({ type: "2badhao" })}>plus2</button>
 
-function ToggleButton() {
-  const { theme, setTheme } = useContext(ThemeContext);
-
-  return (
-    <div
-      style={{
-        background: theme === "light" ? "white" : "black",
-        color: theme === "light" ? "black" : "white",
-        padding: "20px",
-      }}
-    >
-      <p>अभी theme: {theme}</p>
-      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
-        Theme बदलो
-      </button>
+      <button onClick={() => dispatch({ type: "ghatao" })}>minus1</button>
+      <button onClick={() => dispatch({ type: "reset" })}>Reset</button>
     </div>
   );
 }
 
-export default App;
+export default Counter;
