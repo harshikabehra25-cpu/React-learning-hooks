@@ -1,31 +1,22 @@
-import { useState, useMemo } from "react";
+import { useState, useCallback, memo } from "react";
+
+const Child = memo(function Child({ onClick }) {
+  console.log("Child दोबारा बना");
+  return <button onClick={onClick}>Child बटन</button>;
+});
 
 function App() {
-  const [search, setSearch] = useState("");
   const [count, setCount] = useState(0);
 
-const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes", "Papaya", "Avocado"];
-  const filtered = useMemo(() => {
-    console.log("Filter चला");
-    return fruits.filter((f) =>
-      f.toLowerCase().includes(search.toLowerCase())
-    );
-  }, [search]);
+  const handleClick = useCallback(() => {
+    console.log(count);
+  }, [count]);
 
   return (
     <div>
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="फल खोजो"
-      />
-      <button onClick={() => setCount(count + 1)}>Clicks: {count}</button>
-
-      <ul>
-        {filtered.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Count बढ़ाओ</button>
+      <Child onClick={handleClick} />
     </div>
   );
 }
