@@ -4,8 +4,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [count, setCount] = useState(0);
 
-  const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes", "Papaya"];
-
+const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes", "Papaya", "Avocado"];
   const filtered = useMemo(() => {
     console.log("Filter चला");
     return fruits.filter((f) =>
