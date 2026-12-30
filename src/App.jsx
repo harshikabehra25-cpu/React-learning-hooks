@@ -1,71 +1,44 @@
-import { Routes, Route, NavLink, Link, useParams, useNavigate } from "react-router";
+import { Routes, Route, Link, Outlet } from "react-router";
 
-function Home() {
-  return <h1>🏠 Home Page</h1>;
-}
-
-function Contact() {
-  const navigate = useNavigate();
+// TV का डिब्बा (हमेशा दिखेगा)
+function TV() {
   return (
     <div>
-      <h1>📞 Contact Page</h1>
-      <button onClick={() => navigate("/")}>Home पर जाओ</button>
+      <h1>📺 मेरा TV</h1>
+      <Link to="/tv/cartoon">Cartoon</Link> |{" "}
+      <Link to="/tv/songs">Songs</Link> |{" "}
+      <Link to="/tv/news">News</Link>
+
+      <hr />
+      <Outlet />   {/* ← TV की स्क्रीन */}
     </div>
   );
 }
 
-function Product() {
-  return (
-    <div>
-      <h1>🛍️ Products</h1>
-      <ul>
-        <li><Link to="/product/1">Product 1</Link></li>
-        <li><Link to="/product/2">Product 2</Link></li>
-        <li><Link to="/product/3">Product 3</Link></li>
-      </ul>
-    </div>
-  );
+// स्क्रीन पर दिखने वाली चीज़ें
+function Cartoon() {
+  return <p>🐭 कार्टून चल रहा है</p>;
 }
 
-function ProductDetail() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-
-  return (
-    <div>
-      <h1>🛍️ Product नंबर: {id}</h1>
-      <button onClick={() => navigate(-1)}>⬅️ वापस जाओ</button>
-    </div>
-  );
-}
-function NotFound() {
-  return <h1>😕 यह page नहीं मिला</h1>;
+function Songs() {
+  return <p>🎵 गाना चल रहा है</p>;
 }
 
-function menuStyle({ isActive }) {
-  return {
-    color: isActive ? "red" : "black",
-    fontWeight: isActive ? "bold" : "normal",
-  };
+function News() {
+  return <p>newsssssssssssss</p>;
 }
+
 
 function App() {
   return (
-    <div>
-      <nav>
-        <NavLink to="/" end style={menuStyle}>Home</NavLink> |{" "}
-        <NavLink to="/contact" style={menuStyle}>Contact</NavLink> |{" "}
-        <NavLink to="/product" style={menuStyle}>Product</NavLink>
-      </nav>
+    <Routes>
+      <Route path="/tv" element={<TV />}>
+        <Route path="cartoon" element={<Cartoon />} />
+        <Route path="songs" element={<Songs />} />
+        <Route path="news" element={<News />} />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/product" element={<Product />} />
-        <Route path="/product/:id" element={<ProductDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </div>
+      </Route>
+    </Routes>
   );
 }
 
