@@ -1,24 +1,15 @@
-import { useState, useCallback, memo } from "react";
-
-const Child = memo(function Child({ onClick }) {
-  console.log("Child दोबारा बना");
-  return <button onClick={onClick}>Child बटन</button>;
-});
-
-function App() {
+function LikeButton() {
   const [count, setCount] = useState(0);
-
-  const handleClick = useCallback(() => {
-    console.log(count);
-  }, [count]);
-
-  return (
-    <div>
-      <p>Count: {count}</p>
-      <button onClick={() => setCount(count + 1)}>Count बढ़ाओ</button>
-      <Child onClick={handleClick} />
-    </div>
-  );
+  function badhao() { setCount(count + 1); }
+  function ghatao() { setCount(count - 1); }
+  function reset() { setCount(0); }
+  // ...
 }
 
-export default App;
+function CartCounter() {
+  const [count, setCount] = useState(0);   // वही code फिर से!
+  function badhao() { setCount(count + 1); }
+  function ghatao() { setCount(count - 1); }
+  function reset() { setCount(0); }
+  // ...
+}
