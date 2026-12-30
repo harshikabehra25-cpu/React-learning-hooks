@@ -1,50 +1,36 @@
-import { useState } from "react";
+import { Routes, Route, Link } from "react-router";
 
-// डिब्बा (Custom Hook)
-function useCounter() {
-  const [count, setCount] = useState(0);
-
-  function badhao() { setCount(count + 1); }
-  function reset()   { setCount(0); }
-  function doBadhao() { setCount(count + 2); }
-
-
-  return { count, badhao, reset,doBadhao };
+function Home() {
+  return <h1>🏠 Home Page</h1>;
 }
 
-// Component 1
-function LikeButton() {
-  const { count, badhao, reset,doBadhao } = useCounter();
-
-  return (
-    <div>
-      <p>Likes: {count}</p>
-      <button onClick={badhao}>Like 👍</button>
-      <button onClick={reset}>Reset</button>
-      <button onClick={doBadhao}>+2</button>
-    </div>
-  );
+function About() {
+  return <h1>ℹ️ About Page</h1>;
 }
 
-// Component 2
-function CartCounter() {
-  const { count, badhao, doBadhao } = useCounter();
-
-  return (
-    <div>
-      <p>Items: {count}</p>
-      <button onClick={badhao}>+</button>
-      <button onClick={doBadhao}>+2</button>
-    </div>
-  );
+function Contact() {
+  return <h1>📞 Contact Page</h1>;
 }
 
-// दोनों को screen पर दिखाना
+function NotFound() {
+  return <h1>😕 यह page नहीं मिला</h1>;
+}
+
 function App() {
   return (
     <div>
-      <LikeButton />
-      <CartCounter />
+      <nav>
+        <Link to="/">Home</Link> |{" "}
+        <Link to="/about">About</Link> |{" "}
+        <Link to="/contact">Contact</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }
